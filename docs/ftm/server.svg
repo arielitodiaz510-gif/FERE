@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="60" height="44" viewBox="-8 -3 40 30">
+<defs><linearGradient id="aurora" x2="100%" y2="30%"><stop stop-color="#8590ff"><animate attributeName="stop-color" values="#8590ff;#c2baff;#8590ff" dur="6s" repeatCount="indefinite"/></stop><stop offset="1" stop-color="#c2baff"><animate attributeName="stop-color" values="#c2baff;#8590ff;#c2baff" dur="6s" repeatCount="indefinite"/></stop></linearGradient></defs><title>Discord · Servidor</title>
+
+
+<g fill="url(#aurora)"><path fill-rule="evenodd" d="M20.32 4.37A19.8 19.8 0 0 0 15.44 2.86l-.6 1.24a18 18 0 0 0-5.68 0l-.6-1.24a19.8 19.8 0 0 0-4.88 1.51C.59 8.97-.25 13.46.16 17.9a20 20 0 0 0 6 3.04l1.23-2a13 13 0 0 1-1.9-.93l.47-.36a14.2 14.2 0 0 0 12.08 0l.47.36a13 13 0 0 1-1.9.93l1.23 2a20 20 0 0 0 6-3.04c.48-5.14-.82-9.59-3.52-13.53ZM8 9.85a2.15 2.48 0 1 0 .01 0Zm8 0a2.15 2.48 0 1 0 .01 0Z"/></g>
+</svg>

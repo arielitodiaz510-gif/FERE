@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vista previa · Mods</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font: 14px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --accent: #fb4b9b;
+      --muted: #99999d;
+      --line: #ffffff20;
+      --card: #252527;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 16px 10px;
+      color: #f5f5f6;
+      background: radial-gradient(ellipse at 50% 42%, #353538 0, #18181a 50%, #0c0c0d 100%);
+    }
+    button, input { font: inherit; }
+    button { color: inherit; cursor: pointer; }
+    .note { margin: 0 0 8px; color: #aaa; text-align: center; font-size: 10px; letter-spacing: .06em; }
+    .phone {
+      position: relative;
+      width: min(100%, 410px);
+      min-height: min(850px, calc(100vh - 54px));
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 32px;
+      background:
+        radial-gradient(ellipse at 45% 65%, #39393b70, transparent 58%),
+        linear-gradient(160deg, #18181a, #101011 72%);
+      box-shadow: 0 24px 80px #0009;
+    }
+    .status { display: flex; justify-content: space-between; padding: 14px 23px 5px; font-size: 12px; font-weight: 750; }
+    header { display: flex; align-items: center; justify-content: space-between; padding: 22px 21px 14px; }
+    .eyebrow { margin: 0 0 5px; color: #ddd; font-size: 0; }
+    h1 { margin: 0; font-size: 26px; letter-spacing: -.04em; }
+    .sub { margin: 7px 0 0; color: #747477; font-size: 9px; font-weight: 800; letter-spacing: .07em; }
+    .api-pill { min-width: 98px; padding: 9px 13px; border-radius: 20px; background: #29292b; color: #929296; text-align: center; font-size: 10px; font-weight: 850; letter-spacing: .05em; }
+    main { padding: 0 17px 95px; }
+    .mode-tabs { display: flex; gap: 8px; overflow-x: auto; padding: 0 0 13px; scrollbar-width: none; }
+    .mode { flex: 0 0 auto; height: 39px; padding: 0 17px; border: 1px solid #ffffff24; border-radius: 25px; background: #262628; color: #b6b6b9; font-size: 11px; font-weight: 800; }
+    .mode.active { border: 1px solid var(--accent); background: #f5f5f6; color: #151516; box-shadow: 0 0 14px #fb4b9b55; }
+    .cards { display: grid; gap: 10px; }
+    .card { display: flex; align-items: center; gap: 12px; min-height: 92px; padding: 13px; border: 1px solid #ffffff24; border-radius: 22px; background: #272729ed; }
+    .icon { display: grid; flex: 0 0 44px; width: 44px; height: 44px; place-items: center; border: 1px solid #ffffff24; border-radius: 13px; background: #ffffff0b; color: #f1f1f2; font-size: 21px; }
+    .info { min-width: 0; flex: 1; }
+    .name { overflow: hidden; margin: 0 0 5px; font-size: 15px; font-weight: 800; text-overflow: ellipsis; white-space: nowrap; }
+    .detail { margin: 0; color: #99999d; font-size: 11px; font-weight: 600; }
+    .state { width: max-content; min-width: 49px; margin-top: 7px; padding: 3px 8px; border-radius: 9px; background: #ffffff12; color: #aaa; text-align: center; font-size: 9px; font-weight: 850; letter-spacing: .08em; }
+    .card.enabled .state { background: #fb4b9b25; color: #ff83b8; }
+    .toggle { position: relative; flex: 0 0 59px; width: 59px; height: 34px; border: 0; border-radius: 20px; background: #454549; transition: background .18s ease; }
+    .toggle::before { position: absolute; top: 4px; left: 4px; width: 26px; height: 26px; border-radius: 50%; background: #f8f8f8; content: ""; transition: transform .18s ease; }
+    .toggle::after { position: absolute; top: 10px; right: 8px; width: 11px; height: 11px; border: 1.5px solid #b8b8bc; border-radius: 50%; content: ""; }
+    .card.enabled .toggle { background: #a53d71; }
+    .card.enabled .toggle::before { transform: translateX(25px); }
+    .card.enabled .toggle::after { right: auto; left: 10px; border-color: #fff; }
+    .dock { position: absolute; right: 16px; bottom: 16px; left: 16px; display: flex; justify-content: space-around; padding: 7px 4px; border: 1px solid #ffffff28; border-radius: 26px; background: #252527f2; backdrop-filter: blur(12px); }
+    .tab { display: grid; min-width: 50px; gap: 3px; justify-items: center; padding: 7px 8px; border-radius: 20px; color: #929296; font-size: 9px; font-weight: 700; }
+    .tab b { font-size: 17px; }
+    .tab.active { background: #ffffff18; color: #fff; }
+    .note-bottom { position: absolute; right: 0; bottom: 77px; left: 0; color: #77777b; text-align: center; font-size: 8px; letter-spacing: .04em; }
+    .toast { position: absolute; z-index: 5; right: 22px; bottom: 84px; left: 22px; padding: 11px; border: 1px solid #ffffff30; border-radius: 13px; background: #29292c; text-align: center; font-size: 11px; }
+    @media (max-width: 430px) {
+      body { display: block; padding: 0; }
+      .note { margin: 0; padding: 7px; background: #101012; }
+      .phone { width: 100%; min-height: calc(100vh - 26px); border: 0; border-radius: 0; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div>
+    <p class="note">VISTA PREVIA INTERACTIVA · LOS BOTONES SOLO SIMULAN EL ESTADO</p>
+    <div class="phone">
+      <div class="status"><span>15:28 ◐</span><span>✈︎ ◉ ▰</span></div>
+      <header>
+        <div><p class="eyebrow">CRYY EXTERNAL</p><h1>CRYY EXTERNAL</h1><p class="sub">CRYY PREMIUM · LOCAL UI DEMO</p></div>
+        <span class="api-pill">DEMO LOCAL</span>
+      </header>
+      <main>
+        <div class="mode-tabs">
+          <button class="mode active" data-category="aim">AIM</button>
+          <button class="mode" data-category="antenna">AIM ANTENNA</button>
+        </div>
+        <section class="cards" id="moduleCards">
+          <article class="card" data-category="aim" data-name="AIM NECK" data-enabled="false">
+            <div class="icon">⊕</div><div class="info"><p class="name">AIM NECK</p><p class="detail">Tap to configure this feature. · v1.0</p><div class="state">OFF</div></div><button class="toggle" aria-label="Activar AIM NECK" aria-pressed="false"></button>
+          </article>
+          <article class="card" data-category="aim" data-name="AIM DRAG" data-enabled="false">
+            <div class="icon">◎</div><div class="info"><p class="name">AIM DRAG</p><p class="detail">Tap to configure this feature. · v1.0</p><div class="state">OFF</div></div><button class="toggle" aria-label="Activar AIM DRAG" aria-pressed="false"></button>
+          </article>
+          <article class="card" data-category="aim" data-name="AIM BODY" data-enabled="false">
+            <div class="icon">ϟ</div><div class="info"><p class="name">AIM BODY</p><p class="detail">Tap to configure this feature. · v1.0</p><div class="state">OFF</div></div><button class="toggle" aria-label="Activar AIM BODY" aria-pressed="false"></button>
+          </article>
+          <article class="card" data-category="aim" data-name="AIM CHEST" data-enabled="false">
+            <div class="icon">◉</div><div class="info"><p class="name">AIM CHEST</p><p class="detail">Tap to configure this feature. · v1.0</p><div class="state">OFF</div></div><button class="toggle" aria-label="Activar AIM CHEST" aria-pressed="false"></button>
+          </article>
+          <article class="card" data-category="antenna" data-name="AIM NECK ANTENNA" data-enabled="false" hidden>
+            <div class="icon">⊕</div><div class="info"><p class="name">AIM NECK ANTENNA</p><p class="detail">Tap to configure this feature. · v1.0</p><div class="state">OFF</div></div><button class="toggle" aria-label="Activar AIM NECK ANTENNA" aria-pressed="false"></button>
+          </article>
+          <article class="card" data-category="antenna" data-name="AIM DRAG ANTENNA" data-enabled="false" hidden>
+            <div class="icon">◎</div><div class="info"><p class="name">AIM DRAG ANTENNA</p><p class="detail">Tap to configure this feature. · v1.0</p><div class="state">OFF</div></div><button class="toggle" aria-label="Activar AIM DRAG ANTENNA" aria-pressed="false"></button>
+          </article>
+          <article class="card" data-category="antenna" data-name="AIM BODY ANTENNA" data-enabled="false" hidden>
+            <div class="icon">ϟ</div><div class="info"><p class="name">AIM BODY ANTENNA</p><p class="detail">Tap to configure this feature. · v1.0</p><div class="state">OFF</div></div><button class="toggle" aria-label="Activar AIM BODY ANTENNA" aria-pressed="false"></button>
+          </article>
+          <article class="card" data-category="antenna" data-name="AIM CHEST ANTENNA" data-enabled="false" hidden>
+            <div class="icon">◉</div><div class="info"><p class="name">AIM CHEST ANTENNA</p><p class="detail">Tap to configure this feature. · v1.0</p><div class="state">OFF</div></div><button class="toggle" aria-label="Activar AIM CHEST ANTENNA" aria-pressed="false"></button>
+          </article>
+          <article class="card" data-category="antenna" data-name="MAGIC ANTENNA" data-enabled="false" hidden>
+            <div class="icon">✦</div><div class="info"><p class="name">MAGIC ANTENNA</p><p class="detail">Tap to configure this feature. · v1.0</p><div class="state">OFF</div></div><button class="toggle" aria-label="Activar MAGIC ANTENNA" aria-pressed="false"></button>
+          </article>
+          <article class="card" data-category="aim" data-name="MAGIC" data-enabled="false">
+            <div class="icon">✦</div><div class="info"><p class="name">MAGIC</p><p class="detail">Tap to configure this feature. · v1.0</p><div class="state">OFF</div></div><button class="toggle" aria-label="Activar MAGIC" aria-pressed="false"></button>
+          </article>
+        </section>
+        <p class="note-bottom">DEMO LOCAL · NO GAME OR DEVICE FILES ARE MODIFIED</p>
+      </main>
+      <nav class="dock"><div class="tab"><b>⌂</b>Home</div><div class="tab active"><b>🎮</b>Mods</div><div class="tab"><b>▤</b>Logs</div><div class="tab"><b>⚙</b>Settings</div><div class="tab"><b>⚒</b>Tools</div></nav>
+      <div class="toast" id="toast" hidden></div>
+    </div>
+  </div>
+  <script>
+    const cards = [...document.querySelectorAll(".card")];
+    let category = "aim", timer;
+    const toast = message => {
+      const el = document.getElementById("toast");
+      el.textContent = message; el.hidden = false; clearTimeout(timer);
+      timer = setTimeout(() => { el.hidden = true; }, 2200);
+    };
+    function update() {
+      cards.forEach(card => { card.hidden = card.dataset.category !== category; });
+    }
+    document.querySelectorAll(".mode").forEach(button => button.onclick = () => {
+      document.querySelector(".mode.active").classList.remove("active");
+      button.classList.add("active"); category = button.dataset.category; update();
+    });
+    document.querySelectorAll(".toggle").forEach(button => button.onclick = () => {
+      const card = button.closest(".card");
+      const enabled = card.dataset.enabled !== "true";
+      card.dataset.enabled = String(enabled);
+      card.classList.toggle("enabled", enabled);
+      button.setAttribute("aria-pressed", String(enabled));
+      button.setAttribute("aria-label", `${enabled ? "Desactivar" : "Activar"} ${card.dataset.name}`);
+      card.querySelector(".state").textContent = enabled ? "ON" : "OFF";
+      update();
+      toast(`${card.dataset.name}: ${enabled ? "ON" : "OFF"} (simulación local)`);
+    });
+    update();
+  </script>
+</body>
+</html>

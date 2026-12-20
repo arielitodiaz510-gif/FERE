@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "patches": [
+    {
+      "id": "EC000000-0000-4000-8000-000000000001",
+      "key": "body",
+      "name": "Body",
+      "folder": "Patches Body",
+      "replacementFile": "assetindexer.dPZCmLmuumo4oaLW5H6oNbHz1EI~3D",
+      "bundleID": "com.dts.freefireth",
+      "relativePath": "Documents/contentcache/Compulsory/ios/gameassetbundles/avatar/assetindexer.dPZCmLmuumo4oaLW5H6oNbHz1EI~3D",
+      "originalFolder": "Original Body",
+      "originalFile": "assetindexer.dPZCmLmuumo4oaLW5H6oNbHz1EI~3D",
+      "originalProjectID": "EC000000-0000-4000-8000-000000000101"
+    },
+    {
+      "id": "EC000000-0000-4000-8000-000000000002",
+      "key": "head",
+      "name": "Head",
+      "folder": "Patches Head",
+      "replacementFile": "assetindexer.dPZCmLmuumo4oaLW5H6oNbHz1EI~3D",
+      "bundleID": "com.dts.freefireth",
+      "relativePath": "Documents/contentcache/Compulsory/ios/gameassetbundles/avatar/assetindexer.dPZCmLmuumo4oaLW5H6oNbHz1EI~3D",
+      "originalFolder": "Original Head",
+      "originalFile": "assetindexer.dPZCmLmuumo4oaLW5H6oNbHz1EI~3D",
+      "originalProjectID": "EC000000-0000-4000-8000-000000000102"
+    },
+    {
+      "id": "EC000000-0000-4000-8000-000000000003",
+      "key": "magic",
+      "name": "Magic",
+      "folder": "Patches Magic",
+      "replacementFile": "assetindexer.dPZCmLmuumo4oaLW5H6oNbHz1EI~3D",
+      "bundleID": "com.dts.freefireth",
+      "relativePath": "Documents/contentcache/Compulsory/ios/gameassetbundles/avatar/assetindexer.dPZCmLmuumo4oaLW5H6oNbHz1EI~3D",
+      "originalFolder": "Original Magic",
+      "originalFile": "assetindexer.dPZCmLmuumo4oaLW5H6oNbHz1EI~3D",
+      "originalProjectID": "EC000000-0000-4000-8000-000000000103"
+    }
+  ]
+}

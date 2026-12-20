@@ -1,0 +1,67 @@
+workflows:
+  ios-unsigned-build:
+    name: iOS unsigned build
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+
+    triggering:
+      events:
+        - push
+      branch_patterns:
+        - pattern: main
+          include: true
+      cancel_previous_builds: true
+
+    environment:
+      xcode: latest
+      vars:
+        PROJECT_ROOT: .
+        XCODE_PROJECT: ThreeOneOSSix.xcodeproj
+        XCODE_TARGET: "3106"
+        XCODE_CONFIGURATION: Release
+
+    scripts:
+      - name: Verify Xcode project
+        script: |
+          set -e
+          cd "$CM_BUILD_DIR/$PROJECT_ROOT"
+          test -f "$XCODE_PROJECT/project.pbxproj"
+          xcodebuild -version
+          xcodebuild -list -project "$XCODE_PROJECT"
+
+      - name: Build unsigned iOS app
+        script: |
+          set -e
+          cd "$CM_BUILD_DIR/$PROJECT_ROOT"
+          mkdir -p "$CM_BUILD_DIR/build/Products" "$CM_BUILD_DIR/build/logs"
+          set -o pipefail
+          xcodebuild \
+            -project "$XCODE_PROJECT" \
+            -target "$XCODE_TARGET" \
+            -configuration "$XCODE_CONFIGURATION" \
+            -sdk iphoneos \
+            SYMROOT="$CM_BUILD_DIR/build/Products" \
+            OBJROOT="$CM_BUILD_DIR/build/Intermediates" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build \
+            2>&1 | tee "$CM_BUILD_DIR/build/logs/xcodebuild.log"
+
+      - name: Package unsigned app
+        script: |
+          set -e
+          APP_PATH=$(find "$CM_BUILD_DIR/build/Products" -type d -name '*.app' -print -quit)
+          test -n "$APP_PATH"
+          mkdir -p "$CM_BUILD_DIR/build/unsigned"
+          rm -rf "$CM_BUILD_DIR/build/Payload"
+          mkdir -p "$CM_BUILD_DIR/build/Payload"
+          cp -R "$APP_PATH" "$CM_BUILD_DIR/build/Payload/"
+          cd "$CM_BUILD_DIR/build"
+          ditto -c -k --sequesterRsrc --keepParent Payload "$CM_BUILD_DIR/build/unsigned/ThreeOneOSSix-unsigned.ipa"
+
+    artifacts:
+      - build/unsigned/*.ipa
+      - build/Products/**/*.app
+      - build/logs/*.log
+      - /tmp/xcodebuild_logs/*.log
